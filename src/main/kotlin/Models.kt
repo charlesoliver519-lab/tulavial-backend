@@ -24,3 +24,33 @@ data class LoginResponse(
     val mensaje: String,
     val usuario: UsuarioDto? = null
 )
+
+enum class Categoria { BACHE, ALUMBRADO }
+enum class Estatus { PENDIENTE, EN_REVISION, EN_REPARACION, RESUELTO }
+
+@Serializable
+data class ReporteRequest(
+    val usuarioId: Int,
+    val categoria: String,
+    val descripcion: String,
+    val latitud: Double,
+    val longitud: Double
+)
+
+@Serializable
+data class ReporteDto(
+    val id: Int,
+    val usuarioId: Int,
+    val categoria: String,
+    val descripcion: String,
+    val latitud: Double,
+    val longitud: Double,
+    val estatus: String,
+    val creadoEn: String
+)
+
+@Serializable
+data class EstatusRequest(val estatus: String)
+
+@Serializable
+data class MensajeResponse(val exito: Boolean, val mensaje: String)

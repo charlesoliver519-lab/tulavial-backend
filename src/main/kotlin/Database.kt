@@ -18,6 +18,18 @@ object UsuariosTable : Table("usuarios") {
     override val primaryKey = PrimaryKey(id)
 }
 
+object ReportesTable : Table("reportes") {
+    val id = integer("id").autoIncrement()
+    val usuarioId = reference("usuario_id", UsuariosTable.id)
+    val categoria = varchar("categoria", 20)
+    val descripcion = varchar("descripcion", 500)
+    val latitud = double("latitud")
+    val longitud = double("longitud")
+    val estatus = varchar("estatus", 20).default(Estatus.PENDIENTE.name)
+    val creadoEn = varchar("creado_en", 40)
+    override val primaryKey = PrimaryKey(id)
+}
+
 object DatabaseFactory {
     fun init() {
         val host = System.getenv("DB_HOST") ?: error("Falta la variable DB_HOST")
@@ -34,7 +46,7 @@ object DatabaseFactory {
         )
 
         transaction {
-            SchemaUtils.create(UsuariosTable)
+            SchemaUtils.create(UsuariosTable, ReportesTable)
             // Si la tabla está vacía, se llena con los usuarios de usuarios.json
             if (UsuariosTable.selectAll().count() == 0L) {
                 val texto = object {}.javaClass.getResource("/usuarios.json")!!.readText()

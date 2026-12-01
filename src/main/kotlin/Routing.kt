@@ -22,5 +22,6 @@ fun Application.configureRouting() {
                 call.respond(HttpStatusCode.Unauthorized, LoginResponse(false, "Credenciales incorrectas"))
             }
         }
+        reporteRoutes()
     }
 }
