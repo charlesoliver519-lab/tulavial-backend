@@ -6,4 +6,5 @@ ktor:
     modules:
       - com.example.HttpKt.configureHttp
       - com.example.SerializationKt.configureSerialization
+      - com.example.DatabaseKt.configureDatabases
       - com.example.RoutingKt.configureRouting

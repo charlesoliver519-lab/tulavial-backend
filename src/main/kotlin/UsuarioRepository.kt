@@ -1,13 +1,22 @@
 package com.example
 
-import kotlinx.serialization.json.Json
+import org.jetbrains.exposed.v1.core.*
+import org.jetbrains.exposed.v1.jdbc.selectAll
+import org.jetbrains.exposed.v1.jdbc.transactions.transaction
 
 object UsuarioRepository {
-    private val usuarios: List<Usuario> by lazy {
-        val texto = object {}.javaClass.getResource("/usuarios.json")!!.readText()
-        Json.decodeFromString<List<Usuario>>(texto)
+    fun validar(usuario: String, password: String): Usuario? = transaction {
+        UsuariosTable.selectAll()
+            .where((UsuariosTable.usuario eq usuario) and (UsuariosTable.password eq password))
+            .map { f ->
+                Usuario(
+                    id = f[UsuariosTable.id],
+                    usuario = f[UsuariosTable.usuario],
+                    password = f[UsuariosTable.password],
+                    rol = f[UsuariosTable.rol],
+                    nombre = f[UsuariosTable.nombre]
+                )
+            }
+            .singleOrNull()
     }
-
-    fun validar(usuario: String, password: String): Usuario? =
-        usuarios.firstOrNull { it.usuario == usuario && it.password == password }
 }

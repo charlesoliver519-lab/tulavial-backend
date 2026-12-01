@@ -6,7 +6,8 @@ import io.ktor.server.response.*
 import io.ktor.server.routing.*
 import io.ktor.http.*
 import io.ktor.server.request.*
-
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
 
 fun Application.configureRouting() {
     routing {
@@ -14,7 +15,7 @@ fun Application.configureRouting() {
 
         post("/login") {
             val req = call.receive<LoginRequest>()
-            val u = UsuarioRepository.validar(req.usuario, req.password)
+            val u = withContext(Dispatchers.IO) { UsuarioRepository.validar(req.usuario, req.password) }
             if (u != null) {
                 call.respond(LoginResponse(true, "Bienvenido", UsuarioDto(u.id, u.nombre, u.rol)))
             } else {
