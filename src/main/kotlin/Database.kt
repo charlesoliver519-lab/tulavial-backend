@@ -30,6 +30,14 @@ object ReportesTable : Table("reportes") {
     override val primaryKey = PrimaryKey(id)
 }
 
+object FotosTable : Table("fotos") {
+    val id = integer("id").autoIncrement()
+    val reporteId = reference("reporte_id", ReportesTable.id)
+    val tipo = varchar("tipo", 20)      // REPORTE o EVIDENCIA
+    val datos = text("datos")           // imagen JPEG en base64
+    override val primaryKey = PrimaryKey(id)
+}
+
 object DatabaseFactory {
     fun init() {
         val host = System.getenv("DB_HOST") ?: error("Falta la variable DB_HOST")
@@ -46,7 +54,7 @@ object DatabaseFactory {
         )
 
         transaction {
-            SchemaUtils.create(UsuariosTable, ReportesTable)
+            SchemaUtils.create(UsuariosTable, ReportesTable, FotosTable)
             // Si la tabla está vacía, se llena con los usuarios de usuarios.json
             if (UsuariosTable.selectAll().count() == 0L) {
                 val texto = object {}.javaClass.getResource("/usuarios.json")!!.readText()

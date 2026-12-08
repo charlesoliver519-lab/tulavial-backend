@@ -1,0 +1,49 @@
+### 1. Crear un reporte válido
+POST https://tulavial-backend-production.up.railway.app/reportes
+Content-Type: application/json
+
+{
+  "usuarioId": 1,
+  "categoria": "BACHE",
+  "descripcion": "Bache grande frente a la escuela",
+  "latitud": 20.0833,
+  "longitud": -98.3667
+}
+
+### 2. Probar categoría inválida (debe dar error 400)
+POST https://tulavial-backend-production.up.railway.app/reportes
+Content-Type: application/json
+
+{
+  "usuarioId": 1,
+  "categoria": "HUECO",
+  "descripcion": "Prueba de error",
+  "latitud": 20.0833,
+  "longitud": -98.3667
+}
+
+### 3. Mis reportes (filtrados por usuarioId)
+GET https://tulavial-backend-production.up.railway.app/reportes?usuarioId=1
+
+### 4. Todos los reportes
+GET https://tulavial-backend-production.up.railway.app/reportes
+
+### 5. Cambiar el estatus
+PUT https://tulavial-backend-production.up.railway.app/reportes/1/estatus
+Content-Type: application/json
+
+{
+  "estatus": "EN_REVISION"
+}
+
+### Subir la foto del reporte 1
+POST https://<tu-backend>.up.railway.app/reportes/1/foto
+Content-Type: image/jpeg
+
+< ./foto.jpg
+
+### Ver la imagen guardada
+GET https://<tu-backend>.up.railway.app/reportes/1/foto
+
+### Ahora el reporte debe decir tieneFoto: true
+GET https://<tu-backend>.up.railway.app/reportes?usuarioId=1

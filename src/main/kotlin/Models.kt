@@ -46,7 +46,9 @@ data class ReporteDto(
     val latitud: Double,
     val longitud: Double,
     val estatus: String,
-    val creadoEn: String
+    val creadoEn: String,
+    val tieneFoto: Boolean = false,
+    val tieneEvidencia: Boolean = false
 )
 
 @Serializable
